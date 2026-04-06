@@ -1,0 +1,62 @@
+package com.nx_ng_spring_boot.app.controller;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.nx_ng_spring_boot.app.model.User;
+import com.nx_ng_spring_boot.app.repository.UserRepository;
+
+@RestController
+@CrossOrigin
+public class UserController {
+	@Autowired
+	UserRepository repository;
+
+	@PostMapping("/create")
+	@ResponseStatus(HttpStatus.CREATED)
+	public User create(@RequestBody User user) {
+		User createdUser = repository.save(user);
+		return createdUser;
+	}
+
+	@PutMapping(value = "/update/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+	@ResponseStatus(HttpStatus.OK)
+	public User update(@PathVariable("id") long id, @RequestBody User user) {
+		user.setId(id);
+		User updatedUser = repository.save(user);
+		return updatedUser;
+	}
+
+	@DeleteMapping(value = "/delete/{id}")
+	@ResponseStatus(HttpStatus.OK)
+	public void delete(@PathVariable("id") long id) {
+		repository.deleteById(id);
+	}
+
+	@GetMapping("/fetch-all")
+	public List<User> findAll() {
+		List<User> users = repository.findAll();
+		return users;
+	}
+
+	@GetMapping(value = "/fetch/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+	public ResponseEntity<User> findById(@PathVariable("id") long id) {
+		Optional<User> user = repository.findById(id);
+		return user.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+	}
+}
