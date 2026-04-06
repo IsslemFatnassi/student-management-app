@@ -1,114 +1,59 @@
-## About
+# Isslem Manager App 🚀
 
-This is a simple CRUD application built with Spring Boot and Angular for maintaining users. This project is made up of three separate Docker containers for:
+This is a full-stack web application built with:
 
-* [PostgreSQL](https://www.postgresql.org/) (Database)
-* [Spring Boot](https://spring.io/projects/spring-boot) REST API (Server)
-* [Angular](https://angular.io/) Frontend (Client)
-
-The entry point for this application is http://localhost:4200/
+* Frontend: Angular
+* Backend: Spring Boot
+* Database: PostgreSQL
+* DevOps: Docker
 
 ---
 
-## Setup
+## 📌 Features
 
-In order to run this application you need to install two tools: [Docker](https://www.docker.com/) &amp; [Docker Compose](https://docs.docker.com/compose/).
+* Add user
+* Update user
+* Delete user
+* View users list
 
-Instructions how to install **Docker** on [Ubuntu](https://docs.docker.com/install/linux/docker-ce/ubuntu/), [Windows](https://docs.docker.com/docker-for-windows/install/), [Mac](https://docs.docker.com/docker-for-mac/install/).
+---
 
-## Run
-```bash
-docker-compose up -d
-```
+## 🧱 Architecture
 
-## Run & Build
+* Angular client (port 4200)
+* Spring Boot API (port 8080)
+* PostgreSQL database (port 5432)
+
+All services run using Docker.
+
+---
+
+## 🚀 Run the project
+
 ```bash
 docker-compose up -d --build
 ```
 
-## Stop
-```bash
-docker-compose stop
-```
+Then open:
 
-## View logs
-```bash
-docker-compose logs server
-docker-compose logs client
-```
+http://localhost:4200
 
-## PostgreSQL (Database)
+---
 
-The PostgreSQL database contains only a single schema with one table - `users`.
+## 🗄️ Database
 
-After running the app it can be accessible using the following criteria:
+* Database: app_db
+* Username: admin
+* Password: admin
 
-* Host: `localhost`
-* Database: `app_db`
-* User: `admin`
-* Password: `admin`
+---
 
-`docker-compose.yml`
+## 📡 API Endpoint
 
-```bash
-db:
-  image: 'postgres:13.3-alpine'
-  container_name: postgres
-  volumes:
-    - postgres:/var/lib/postgresql/data
-  ports:
-    - '5432:5432'
-  environment:
-    - POSTGRES_DB=app_db
-    - POSTGRES_USER=admin
-    - POSTGRES_PASSWORD=admin
-  restart: always
-```
+http://localhost:8080/api/v1/users
 
-## Spring Boot REST API (Server)
-This is a Spring Boot (Java) based application that connects with a database and exposes some REST endpoints which are being consumed by the angular frontend. It supports multiple HTTP REST methods like GET, POST, PUT and DELETE for a single resource - `users`.
+---
 
-`docker-compose.yml`
+## 👨‍💻 Author
 
-```bash
-server:
-  build: ./apps/server
-  container_name: server
-  environment:
-    - DB_SERVER=db
-    - DB_PORT=5432
-    - POSTGRES_DB=app_db
-    - POSTGRES_USER=admin
-    - POSTGRES_PASSWORD=admin
-  ports:
-    - '8080:8080'
-  depends_on:
-    - db
-```
-
-## Angular Frontend (Client)
-
-This is the endpoint for a user to maintain other users. It consumes the REST API endpoints that are being provided by `server`.
-
-`docker-compose.yml`
-
-```bash
-client:
-  build: ./apps/client
-  container_name: client
-  ports:
-    - '4200:80'
-  depends_on:
-    - server
-```
-
-## Credits
-Created by [@scarnett](https://github.com/scarnett/)
-
-## License
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)  
-Copyright &copy; 2021 Scott Carnett. Licensed under the MIT License (MIT)
-
-## Nx
-<p>This project was generated using <a href="https://nx.dev" target="_blank">Nx</a>.</p>
-<img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="100" />
+Isslem Fatnassi
